@@ -1,0 +1,92 @@
+{
+  "items": [
+    {
+      "id": "subhanallah",
+      "arabic": "سُبْحَانَ اللَّهِ",
+      "transliteration": "Subhan Allah",
+      "translations": {
+        "en": "",
+        "fr": ""
+      },
+      "defaultTarget": 33,
+      "legacy": true
+    },
+    {
+      "id": "alhamdulillah",
+      "arabic": "الْحَمْدُ لِلَّهِ",
+      "transliteration": "Alhamdulillah",
+      "translations": {
+        "en": "",
+        "fr": ""
+      },
+      "defaultTarget": 33,
+      "legacy": true
+    },
+    {
+      "id": "allahuakbar",
+      "arabic": "اللَّهُ أَكْبَرُ",
+      "transliteration": "Allahu Akbar",
+      "translations": {
+        "en": "",
+        "fr": ""
+      },
+      "defaultTarget": 33,
+      "legacy": true
+    },
+    {
+      "id": "tahlil",
+      "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ",
+      "transliteration": "La ilaha illa Allah",
+      "translations": {
+        "en": "",
+        "fr": ""
+      },
+      "defaultTarget": 33,
+      "legacy": true
+    },
+    {
+      "id": "istighfar",
+      "arabic": "أَسْتَغْفِرُ اللَّهَ",
+      "transliteration": "Astaghfirullah",
+      "translations": {
+        "en": "",
+        "fr": ""
+      },
+      "defaultTarget": 33,
+      "legacy": true
+    },
+    {
+      "id": "hawqala",
+      "arabic": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "transliteration": "La hawla wa la quwwata illa billah",
+      "translations": {
+        "en": "",
+        "fr": ""
+      },
+      "defaultTarget": 33,
+      "legacy": true
+    },
+    {
+      "id": "subhanallah-bihamdih",
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      "transliteration": "Subhan Allahi wa bihamdih",
+      "translations": {
+        "en": "",
+        "fr": ""
+      },
+      "defaultTarget": 33,
+      "legacy": true
+    },
+    {
+      "id": "salawat",
+      "arabic": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",
+      "transliteration": "Allahumma salli 'ala Muhammad",
+      "translations": {
+        "en": "",
+        "fr": ""
+      },
+      "defaultTarget": 33,
+      "legacy": true
+    }
+  ]
+}

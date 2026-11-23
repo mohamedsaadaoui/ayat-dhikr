@@ -1,0 +1,358 @@
+{
+  "morning": {
+    "id": "morning",
+    "title": {
+      "en": "Morning adhkar",
+      "fr": "Adhkar du matin",
+      "ar": "أذكار الصباح"
+    },
+    "items": [
+      {
+        "id": "morning-01",
+        "legacyIndex": 0,
+        "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+        "transliteration": "",
+        "translations": {
+          "en": "Ayat Al-Kursi (Al-Baqarah 2:255)",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "morning-02",
+        "legacyIndex": 1,
+        "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+        "transliteration": "",
+        "translations": {
+          "en": "Surat Al-Ikhlas",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "morning-03",
+        "legacyIndex": 2,
+        "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
+        "transliteration": "",
+        "translations": {
+          "en": "Surat Al-Falaq",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "morning-04",
+        "legacyIndex": 3,
+        "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+        "transliteration": "",
+        "translations": {
+          "en": "Surat An-Nas",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "morning-05",
+        "legacyIndex": 4,
+        "arabic": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+        "transliteration": "",
+        "translations": {
+          "en": "We have entered the morning and the dominion belongs to Allah",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "morning-06",
+        "legacyIndex": 5,
+        "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+        "transliteration": "",
+        "translations": {
+          "en": "O Allah, by You we enter the morning and the evening, live and die; to You is the resurrection",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "morning-07",
+        "legacyIndex": 6,
+        "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+        "transliteration": "",
+        "translations": {
+          "en": "Sayyid al-Istighfar, the master prayer for forgiveness",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "morning-08",
+        "legacyIndex": 7,
+        "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+        "transliteration": "",
+        "translations": {
+          "en": "In the name of Allah, with whose name nothing on earth or in heaven can harm",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "morning-09",
+        "legacyIndex": 8,
+        "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+        "transliteration": "",
+        "translations": {
+          "en": "I am pleased with Allah as Lord, Islam as religion, and Muhammad as Prophet",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "morning-10",
+        "legacyIndex": 9,
+        "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ",
+        "transliteration": "",
+        "translations": {
+          "en": "O Allah, grant me health in my body, hearing, and sight",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "morning-11",
+        "legacyIndex": 10,
+        "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+        "transliteration": "",
+        "translations": {
+          "en": "Allah is enough for me; I rely on Him, the Lord of the Mighty Throne",
+          "fr": ""
+        },
+        "count": 7,
+        "legacy": true
+      },
+      {
+        "id": "morning-12",
+        "legacyIndex": 11,
+        "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+        "transliteration": "",
+        "translations": {
+          "en": "There is no god but Allah alone, with no partner; His is the dominion and the praise, and He has power over all things",
+          "fr": ""
+        },
+        "count": 10,
+        "legacy": true
+      },
+      {
+        "id": "morning-13",
+        "legacyIndex": 12,
+        "arabic": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+        "transliteration": "",
+        "translations": {
+          "en": "O Allah, I ask You for beneficial knowledge, good provision, and accepted deeds",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "morning-14",
+        "legacyIndex": 13,
+        "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+        "transliteration": "",
+        "translations": {
+          "en": "Glory and praise be to Allah",
+          "fr": ""
+        },
+        "count": 100,
+        "legacy": true
+      }
+    ]
+  },
+  "evening": {
+    "id": "evening",
+    "title": {
+      "en": "Evening adhkar",
+      "fr": "Adhkar du soir",
+      "ar": "أذكار المساء"
+    },
+    "items": [
+      {
+        "id": "evening-01",
+        "legacyIndex": 0,
+        "arabic": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+        "transliteration": "",
+        "translations": {
+          "en": "Ayat Al-Kursi (Al-Baqarah 2:255)",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "evening-02",
+        "legacyIndex": 1,
+        "arabic": "قُلْ هُوَ اللَّهُ أَحَدٌ ﴿١﴾ اللَّهُ الصَّمَدُ ﴿٢﴾ لَمْ يَلِدْ وَلَمْ يُولَدْ ﴿٣﴾ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴿٤﴾",
+        "transliteration": "",
+        "translations": {
+          "en": "Surat Al-Ikhlas",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "evening-03",
+        "legacyIndex": 2,
+        "arabic": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ﴿١﴾ مِن شَرِّ مَا خَلَقَ ﴿٢﴾ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ﴿٣﴾ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ﴿٤﴾ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ﴿٥﴾",
+        "transliteration": "",
+        "translations": {
+          "en": "Surat Al-Falaq",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "evening-04",
+        "legacyIndex": 3,
+        "arabic": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ﴿١﴾ مَلِكِ النَّاسِ ﴿٢﴾ إِلَٰهِ النَّاسِ ﴿٣﴾ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ﴿٤﴾ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ﴿٥﴾ مِنَ الْجِنَّةِ وَالنَّاسِ ﴿٦﴾",
+        "transliteration": "",
+        "translations": {
+          "en": "Surat An-Nas",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "evening-05",
+        "legacyIndex": 4,
+        "arabic": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+        "transliteration": "",
+        "translations": {
+          "en": "We have entered the evening and the dominion belongs to Allah",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "evening-06",
+        "legacyIndex": 5,
+        "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ",
+        "transliteration": "",
+        "translations": {
+          "en": "O Allah, by You we enter the evening and the morning, live and die; to You is the return",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "evening-07",
+        "legacyIndex": 6,
+        "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+        "transliteration": "",
+        "translations": {
+          "en": "Sayyid al-Istighfar, the master prayer for forgiveness",
+          "fr": ""
+        },
+        "count": 1,
+        "legacy": true
+      },
+      {
+        "id": "evening-08",
+        "legacyIndex": 7,
+        "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+        "transliteration": "",
+        "translations": {
+          "en": "In the name of Allah, with whose name nothing on earth or in heaven can harm",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "evening-09",
+        "legacyIndex": 8,
+        "arabic": "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا",
+        "transliteration": "",
+        "translations": {
+          "en": "I am pleased with Allah as Lord, Islam as religion, and Muhammad as Prophet",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "evening-10",
+        "legacyIndex": 9,
+        "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَٰهَ إِلَّا أَنْتَ",
+        "transliteration": "",
+        "translations": {
+          "en": "O Allah, grant me health in my body, hearing, and sight",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "evening-11",
+        "legacyIndex": 10,
+        "arabic": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+        "transliteration": "",
+        "translations": {
+          "en": "Allah is enough for me; I rely on Him, the Lord of the Mighty Throne",
+          "fr": ""
+        },
+        "count": 7,
+        "legacy": true
+      },
+      {
+        "id": "evening-12",
+        "legacyIndex": 11,
+        "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+        "transliteration": "",
+        "translations": {
+          "en": "I seek refuge in the perfect words of Allah from the evil of what He created",
+          "fr": ""
+        },
+        "count": 3,
+        "legacy": true
+      },
+      {
+        "id": "evening-13",
+        "legacyIndex": 12,
+        "arabic": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+        "transliteration": "",
+        "translations": {
+          "en": "There is no god but Allah alone, with no partner; His is the dominion and the praise, and He has power over all things",
+          "fr": ""
+        },
+        "count": 10,
+        "legacy": true
+      },
+      {
+        "id": "evening-14",
+        "legacyIndex": 13,
+        "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+        "transliteration": "",
+        "translations": {
+          "en": "Glory and praise be to Allah",
+          "fr": ""
+        },
+        "count": 100,
+        "legacy": true
+      }
+    ]
+  }
+}

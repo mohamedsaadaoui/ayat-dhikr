@@ -1,0 +1,146 @@
+[
+  {
+    "id": "verse-01",
+    "surah": 13,
+    "ayah": 28,
+    "arabic": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+    "translations": {
+      "en": "Surely in the remembrance of Allah hearts find rest.",
+      "fr": ""
+    },
+    "reference": "Ar-Ra'd 13:28",
+    "legacy": true
+  },
+  {
+    "id": "verse-02",
+    "surah": 94,
+    "ayah": 5,
+    "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ﴿٥﴾ إِنَّ مَعَ الْعُسْرِ يُسْرًا",
+    "translations": {
+      "en": "With hardship comes ease. Truly, with hardship comes ease.",
+      "fr": ""
+    },
+    "reference": "Ash-Sharh 94:5-6",
+    "legacy": true
+  },
+  {
+    "id": "verse-03",
+    "surah": 65,
+    "ayah": 3,
+    "arabic": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+    "translations": {
+      "en": "Whoever relies on Allah, He is enough for them.",
+      "fr": ""
+    },
+    "reference": "At-Talaq 65:3",
+    "legacy": true
+  },
+  {
+    "id": "verse-04",
+    "surah": 2,
+    "ayah": 152,
+    "arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+    "translations": {
+      "en": "Remember Me, and I will remember you. Thank Me, and do not be ungrateful.",
+      "fr": ""
+    },
+    "reference": "Al-Baqarah 2:152",
+    "legacy": true
+  },
+  {
+    "id": "verse-05",
+    "surah": 93,
+    "ayah": 5,
+    "arabic": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",
+    "translations": {
+      "en": "Your Lord will soon give you, and you will be pleased.",
+      "fr": ""
+    },
+    "reference": "Ad-Duha 93:5",
+    "legacy": true
+  },
+  {
+    "id": "verse-06",
+    "surah": 2,
+    "ayah": 286,
+    "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+    "translations": {
+      "en": "Allah does not burden a soul beyond what it can bear.",
+      "fr": ""
+    },
+    "reference": "Al-Baqarah 2:286",
+    "legacy": true
+  },
+  {
+    "id": "verse-07",
+    "surah": 2,
+    "ayah": 153,
+    "arabic": "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+    "translations": {
+      "en": "Indeed, Allah is with the patient.",
+      "fr": ""
+    },
+    "reference": "Al-Baqarah 2:153",
+    "legacy": true
+  },
+  {
+    "id": "verse-08",
+    "surah": 20,
+    "ayah": 114,
+    "arabic": "وَقُل رَّبِّ زِدْنِي عِلْمًا",
+    "translations": {
+      "en": "And say: My Lord, increase me in knowledge.",
+      "fr": ""
+    },
+    "reference": "Ta-Ha 20:114",
+    "legacy": true
+  },
+  {
+    "id": "verse-09",
+    "surah": 3,
+    "ayah": 173,
+    "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+    "translations": {
+      "en": "Allah is sufficient for us, and He is the best disposer of affairs.",
+      "fr": ""
+    },
+    "reference": "Al 'Imran 3:173",
+    "legacy": true
+  },
+  {
+    "id": "verse-10",
+    "surah": 57,
+    "ayah": 4,
+    "arabic": "وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ",
+    "translations": {
+      "en": "He is with you wherever you are.",
+      "fr": ""
+    },
+    "reference": "Al-Hadid 57:4",
+    "legacy": true
+  },
+  {
+    "id": "verse-11",
+    "surah": 2,
+    "ayah": 201,
+    "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    "translations": {
+      "en": "Our Lord, give us good in this world and good in the next, and protect us from the Fire.",
+      "fr": ""
+    },
+    "reference": "Al-Baqarah 2:201",
+    "legacy": true
+  },
+  {
+    "id": "verse-12",
+    "surah": 16,
+    "ayah": 127,
+    "arabic": "وَاصْبِرْ وَمَا صَبْرُكَ إِلَّا بِاللَّهِ",
+    "translations": {
+      "en": "Be patient, and your patience is only through Allah.",
+      "fr": ""
+    },
+    "reference": "An-Nahl 16:127",
+    "legacy": true
+  }
+]
