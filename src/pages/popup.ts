@@ -14,13 +14,21 @@ import {
   getVerseOfDay,
 } from "@/core/content";
 import { formatNumber, el, qs } from "@/core/dom";
-import { localDayKey } from "@/core/dates";
+import { formatDurationShort, localDayKey } from "@/core/dates";
 import {
   getLocale,
   initI18n,
   intlLocale,
   t,
 } from "@/core/i18n";
+import {
+  computePrayerSchedule,
+  formatPrayerTime,
+  getNextPrayer,
+  PRAYER_LABEL_KEYS,
+  scheduleEntries,
+  toPrayerComputeInput,
+} from "@/core/prayer";
 import {
   getState,
   saveSettings,
@@ -62,6 +70,7 @@ let state: AppState | null = null;
 let activeTab: TabId = "home";
 let adhkarSet: AdhkarSetId = "morning";
 let popupVerseOffset = 0;
+let countdownTarget = 0;
 let audioContext: AudioContext | null = null;
 let toastTimer: number | undefined;
 
@@ -347,8 +356,94 @@ function tasbihCard(): HTMLElement {
   ]);
 }
 
+function prayerCard(): HTMLElement | null {
+  if (!state) return null;
+  const settings = state.settings;
+  if (!settings.prayer.enabled) return null;
+  const input = toPrayerComputeInput(settings.prayer);
+  if (!input) {
+    return el("section", { className: "card prayer-card fade-in" }, [
+      el("p", { className: "eyebrow", text: t("prayer.next") }),
+      el("p", { className: "hint", text: t("prayer.notSet") }),
+    ]);
+  }
+
+  const now = new Date();
+  const schedule = computePrayerSchedule(input, now);
+  const next = getNextPrayer(input, now);
+  const rows = scheduleEntries(schedule).map(({ name, at }) =>
+    el("div", {
+      className: `prayer-mini ${next?.name === name ? "is-next" : ""}`.trim(),
+    }, [
+      el("span", { className: "prayer-mini__name", text: t(PRAYER_LABEL_KEYS[name]) }),
+      el("span", {
+        className: "prayer-mini__time",
+        text: formatPrayerTime(at, intlLocale(), input.timezone),
+      }),
+    ]),
+  );
+
+  return el("section", { className: "card prayer-card fade-in" }, [
+    el("div", { className: "prayer-card__head" }, [
+      el("p", { className: "eyebrow", text: t("prayer.next") }),
+      next
+        ? el("p", {
+            className: "prayer-card__name",
+            text: t(PRAYER_LABEL_KEYS[next.name]),
+          })
+        : null,
+      next
+        ? el("p", { className: "prayer-card__meta" }, [
+            el("span", {
+              text: formatPrayerTime(next.at, intlLocale(), input.timezone),
+            }),
+            el("span", {
+              className: "prayer-countdown",
+              text: t("prayer.in", {
+                duration: formatDurationShort(
+                  next.at.getTime() - now.getTime(),
+                  intlLocale(),
+                ),
+              }),
+              attrs: {
+                "data-countdown": String(next.at.getTime()),
+                "aria-live": "polite",
+              },
+            }),
+          ])
+        : null,
+    ]),
+    el("div", { className: "prayer-mini-grid" }, rows),
+  ]);
+}
+
+function updateCountdowns(): void {
+  const nodes = document.querySelectorAll<HTMLElement>("[data-countdown]");
+  if (nodes.length === 0) return;
+  const now = Date.now();
+  for (const node of nodes) {
+    const target = Number(node.dataset.countdown ?? "0");
+    const remaining = target - now;
+    if (remaining <= 0) {
+      if (target !== countdownTarget) {
+        countdownTarget = target;
+        render();
+      }
+      continue;
+    }
+    node.textContent = t("prayer.in", {
+      duration: formatDurationShort(remaining, intlLocale()),
+    });
+  }
+}
+
 function renderHome(main: HTMLElement): void {
-  main.replaceChildren(verseCard(), tasbihCard());
+  const prayer = prayerCard();
+  main.replaceChildren(
+    ...(prayer
+      ? [prayer, verseCard(), tasbihCard()]
+      : [verseCard(), tasbihCard()]),
+  );
 }
 
 function renderAdhkar(main: HTMLElement): void {
@@ -587,12 +682,18 @@ function renderSettings(main: HTMLElement): void {
     ),
   ]);
 
-  const prayer = el("div", { className: "coming-card" }, [
-    icon("bell", 20),
-    el("div", {}, [
-      el("p", { className: "h3", text: t("settings.prayer") }),
-      el("p", { text: t("settings.prayerComing") }),
+  const prayer = el("section", { className: "card stack", style: { padding: "16px" } }, [
+    el("p", { className: "eyebrow", text: t("settings.prayer") }),
+    el("div", { className: "settings-list" }, [
+      settingRow(
+        t("prayer.enable"),
+        null,
+        switchControl(settings.prayer.enabled, (checked) => {
+          void persist({ prayer: { enabled: checked } });
+        }, t("prayer.enable")),
+      ),
     ]),
+    el("p", { className: "hint", text: t("settings.prayerNote") }),
   ]);
 
   const allSettings = el(
@@ -755,6 +856,7 @@ async function boot(): Promise<void> {
     window.setInterval(() => {
       if (state) applyWallpaper(state.settings.theme.wallpaper);
     }, 60_000);
+    window.setInterval(updateCountdowns, 1_000);
     render();
   } catch (error) {
     console.error("Failed to boot popup", error);

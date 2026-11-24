@@ -433,6 +433,75 @@ body.popup {
   font-size: 0.8rem;
 }
 
+.prayer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.prayer-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prayer-card__name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.prayer-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+}
+
+.prayer-countdown {
+  color: var(--accent-strong);
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+
+.prayer-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.prayer-mini {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--button-bg);
+}
+
+.prayer-mini.is-next {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--card-border));
+  background: var(--accent-soft);
+}
+
+.prayer-mini__name {
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-weight: 620;
+}
+
+.prayer-mini__time {
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+
 [dir="rtl"] .popup-header {
   flex-direction: row;
 }

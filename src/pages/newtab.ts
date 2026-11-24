@@ -3,7 +3,7 @@ import type { Verse } from "@/types/content";
 import type { Settings } from "@/types/settings";
 import { adhkarSummary } from "@/core/adhkar";
 import { getRandomVerse, getVerseOfDay } from "@/core/content";
-import { formatDate, hijriDateString, localDayKey } from "@/core/dates";
+import { formatDate, formatDurationShort, hijriDateString, localDayKey } from "@/core/dates";
 import { el, formatNumber, qs } from "@/core/dom";
 import {
   getLocale,
@@ -12,6 +12,14 @@ import {
   localizedText,
   t,
 } from "@/core/i18n";
+import {
+  computePrayerSchedule,
+  formatPrayerTime,
+  getNextPrayer,
+  PRAYER_LABEL_KEYS,
+  scheduleEntries,
+  toPrayerComputeInput,
+} from "@/core/prayer";
 import {
   getState,
   subscribe,
@@ -33,6 +41,7 @@ import {
 const root = qs<HTMLDivElement>("#newtab-root");
 let state: AppState | null = null;
 let randomVerse: Verse | null = null;
+let countdownTarget = 0;
 
 function appVersion(): string {
   try {
@@ -150,14 +159,97 @@ function hero(): HTMLElement {
 }
 
 function prayerWidget(): HTMLElement {
-  return el("section", { className: "card widget fade-in" }, [
+  if (!state) return el("section");
+  const settings = state.settings;
+  const input = toPrayerComputeInput(settings.prayer);
+  if (!settings.prayer.enabled || !input) {
+    return el("section", { className: "card widget fade-in" }, [
+      el("div", { className: "widget-head" }, [
+        el("span", { text: t("newtab.nextPrayer") }),
+        icon("bell", 16),
+      ]),
+      el("p", { className: "widget-value", text: t("prayer.off") }),
+      el("p", { className: "widget-note", text: t("prayer.disabledNote") }),
+      el(
+        "button",
+        {
+          className: "widget-link",
+          attrs: { type: "button" },
+          on: { click: () => openPopup("settings") },
+        },
+        [t("common.settings")],
+      ),
+    ]);
+  }
+
+  const now = new Date();
+  const schedule = computePrayerSchedule(input, now);
+  const next = getNextPrayer(input, now);
+  const rows = scheduleEntries(schedule).map(({ name, at }) =>
+    el("div", {
+      className: `prayer-line ${next?.name === name ? "is-next" : ""}`.trim(),
+    }, [
+      el("span", { className: "prayer-line__name", text: t(PRAYER_LABEL_KEYS[name]) }),
+      el("span", {
+        className: "prayer-line__time",
+        text: formatPrayerTime(at, intlLocale(), input.timezone),
+      }),
+    ]),
+  );
+
+  return el("section", { className: "card widget prayer-widget fade-in" }, [
     el("div", { className: "widget-head" }, [
       el("span", { text: t("newtab.nextPrayer") }),
       icon("bell", 16),
     ]),
-    el("p", { className: "widget-value", text: t("common.comingSoon") }),
-    el("p", { className: "widget-note", text: t("settings.prayerNote") }),
+    next
+      ? el("p", {
+          className: "widget-value",
+          text: t(PRAYER_LABEL_KEYS[next.name]),
+        })
+      : null,
+    next
+      ? el("p", { className: "widget-note prayer-widget__meta" }, [
+          el("span", {
+            text: formatPrayerTime(next.at, intlLocale(), input.timezone),
+          }),
+          el("span", {
+            className: "prayer-countdown",
+            text: t("prayer.in", {
+              duration: formatDurationShort(
+                next.at.getTime() - now.getTime(),
+                intlLocale(),
+              ),
+            }),
+            attrs: {
+              "data-countdown": String(next.at.getTime()),
+              "aria-live": "polite",
+            },
+          }),
+        ])
+      : null,
+    el("div", { className: "prayer-lines" }, rows),
   ]);
+}
+
+function updateCountdowns(): void {
+  const nodes = document.querySelectorAll<HTMLElement>("[data-countdown]");
+  if (nodes.length === 0) return;
+  const now = Date.now();
+  for (const node of nodes) {
+    const target = Number(node.dataset.countdown ?? "0");
+    const remaining = target - now;
+    if (remaining <= 0) {
+      if (target !== countdownTarget) {
+        countdownTarget = target;
+        render();
+      }
+      continue;
+    }
+    node.textContent = t("prayer.in", {
+      duration: formatDurationShort(remaining, intlLocale()),
+    });
+  }
 }
 
 function adhkarWidget(): HTMLElement {
@@ -223,7 +315,9 @@ function widgets(): HTMLElement | null {
   if (!state) return null;
   const enabled = state.settings.newtab.widgets;
   const cards: HTMLElement[] = [];
-  if (enabled.prayer) cards.push(prayerWidget());
+  if (enabled.prayer && state.settings.prayer.showOnNewTab) {
+    cards.push(prayerWidget());
+  }
   if (enabled.adhkar) cards.push(adhkarWidget());
   if (enabled.tasbih) cards.push(tasbihWidget());
   if (cards.length === 0) return null;
@@ -318,6 +412,7 @@ async function boot(): Promise<void> {
     window.setInterval(() => {
       if (state) applyWallpaper(state.settings.theme.wallpaper);
     }, 60_000);
+    window.setInterval(updateCountdowns, 1_000);
     render();
   } catch (error) {
     console.error("Failed to boot new tab", error);

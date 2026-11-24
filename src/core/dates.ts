@@ -16,6 +16,25 @@ export interface HijriParts {
 const DAY_MS = 86_400_000;
 const partsFormatters = new Map<string, Intl.DateTimeFormat>();
 
+export function isValidTimeZone(timeZone: string): boolean {
+  if (!timeZone) return false;
+  try {
+    new Intl.DateTimeFormat("en-US", { timeZone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function systemTimeZone(): string {
+  try {
+    const resolved = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return resolved && isValidTimeZone(resolved) ? resolved : "UTC";
+  } catch {
+    return "UTC";
+  }
+}
+
 function partsFormatter(timeZone?: string): Intl.DateTimeFormat {
   const key = timeZone ?? "system";
   const existing = partsFormatters.get(key);

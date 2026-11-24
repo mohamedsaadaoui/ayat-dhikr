@@ -167,6 +167,55 @@ body.newtab {
   gap: 9px;
 }
 
+.prayer-widget__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.prayer-countdown {
+  color: var(--accent-strong);
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+
+.prayer-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: auto;
+}
+
+.prayer-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--button-bg);
+}
+
+.prayer-line.is-next {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--card-border));
+  background: var(--accent-soft);
+}
+
+.prayer-line__name {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 620;
+}
+
+.prayer-line__time {
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+
 .newtab-footer {
   display: flex;
   align-items: center;

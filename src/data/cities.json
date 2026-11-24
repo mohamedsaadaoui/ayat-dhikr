@@ -1,0 +1,630 @@
+[
+  {
+    "id": "tunis",
+    "name": { "ar": "تونس", "en": "Tunis", "fr": "Tunis" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.8065,
+    "longitude": 10.1815,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "ariana",
+    "name": { "ar": "أريانة", "en": "Ariana", "fr": "Ariana" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.8625,
+    "longitude": 10.1956,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "ben-arous",
+    "name": { "ar": "بن عروس", "en": "Ben Arous", "fr": "Ben Arous" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.7531,
+    "longitude": 10.2283,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "manouba",
+    "name": { "ar": "منوبة", "en": "Manouba", "fr": "Manouba" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.8081,
+    "longitude": 10.0972,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "nabeul",
+    "name": { "ar": "نابل", "en": "Nabeul", "fr": "Nabeul" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.4513,
+    "longitude": 10.7357,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "bizerte",
+    "name": { "ar": "بنزرت", "en": "Bizerte", "fr": "Bizerte" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 37.2744,
+    "longitude": 9.8739,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "beja",
+    "name": { "ar": "باجة", "en": "Beja", "fr": "Béja" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.7256,
+    "longitude": 9.1817,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "jendouba",
+    "name": { "ar": "جندوبة", "en": "Jendouba", "fr": "Jendouba" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.5011,
+    "longitude": 8.7802,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "kef",
+    "name": { "ar": "الكاف", "en": "Le Kef", "fr": "Le Kef" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.1742,
+    "longitude": 8.7049,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "siliana",
+    "name": { "ar": "سليانة", "en": "Siliana", "fr": "Siliana" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.0844,
+    "longitude": 9.3708,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "zaghouan",
+    "name": { "ar": "زغوان", "en": "Zaghouan", "fr": "Zaghouan" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 36.4029,
+    "longitude": 10.1429,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "sousse",
+    "name": { "ar": "سوسة", "en": "Sousse", "fr": "Sousse" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 35.8256,
+    "longitude": 10.6084,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "monastir",
+    "name": { "ar": "المنستير", "en": "Monastir", "fr": "Monastir" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 35.7643,
+    "longitude": 10.8113,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "mahdia",
+    "name": { "ar": "المهدية", "en": "Mahdia", "fr": "Mahdia" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 35.5047,
+    "longitude": 11.0622,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "sfax",
+    "name": { "ar": "صفاقس", "en": "Sfax", "fr": "Sfax" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 34.7406,
+    "longitude": 10.7603,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "kairouan",
+    "name": { "ar": "القيروان", "en": "Kairouan", "fr": "Kairouan" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 35.6781,
+    "longitude": 10.0963,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "kasserine",
+    "name": { "ar": "القصرين", "en": "Kasserine", "fr": "Kasserine" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 35.1676,
+    "longitude": 8.8365,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "sidi-bouzid",
+    "name": { "ar": "سيدي بوزيد", "en": "Sidi Bouzid", "fr": "Sidi Bouzid" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 35.0382,
+    "longitude": 9.4858,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "gafsa",
+    "name": { "ar": "قفصة", "en": "Gafsa", "fr": "Gafsa" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 34.425,
+    "longitude": 8.7842,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "tozeur",
+    "name": { "ar": "توزر", "en": "Tozeur", "fr": "Tozeur" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 33.9197,
+    "longitude": 8.1335,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "kebili",
+    "name": { "ar": "قبلي", "en": "Kebili", "fr": "Kébili" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 33.7044,
+    "longitude": 8.969,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "gabes",
+    "name": { "ar": "قابس", "en": "Gabes", "fr": "Gabès" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 33.8815,
+    "longitude": 10.0982,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "medenine",
+    "name": { "ar": "مدنين", "en": "Medenine", "fr": "Médenine" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 33.3549,
+    "longitude": 10.5055,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "tataouine",
+    "name": { "ar": "تطاوين", "en": "Tataouine", "fr": "Tataouine" },
+    "country": { "ar": "تونس", "en": "Tunisia", "fr": "Tunisie" },
+    "latitude": 32.9297,
+    "longitude": 10.4518,
+    "timezone": "Africa/Tunis"
+  },
+  {
+    "id": "algiers",
+    "name": { "ar": "الجزائر", "en": "Algiers", "fr": "Alger" },
+    "country": { "ar": "الجزائر", "en": "Algeria", "fr": "Algérie" },
+    "latitude": 36.7538,
+    "longitude": 3.0588,
+    "timezone": "Africa/Algiers"
+  },
+  {
+    "id": "oran",
+    "name": { "ar": "وهران", "en": "Oran", "fr": "Oran" },
+    "country": { "ar": "الجزائر", "en": "Algeria", "fr": "Algérie" },
+    "latitude": 35.6971,
+    "longitude": -0.6308,
+    "timezone": "Africa/Algiers"
+  },
+  {
+    "id": "constantine",
+    "name": { "ar": "قسنطينة", "en": "Constantine", "fr": "Constantine" },
+    "country": { "ar": "الجزائر", "en": "Algeria", "fr": "Algérie" },
+    "latitude": 36.365,
+    "longitude": 6.6147,
+    "timezone": "Africa/Algiers"
+  },
+  {
+    "id": "annaba",
+    "name": { "ar": "عنابة", "en": "Annaba", "fr": "Annaba" },
+    "country": { "ar": "الجزائر", "en": "Algeria", "fr": "Algérie" },
+    "latitude": 36.9,
+    "longitude": 7.7667,
+    "timezone": "Africa/Algiers"
+  },
+  {
+    "id": "casablanca",
+    "name": { "ar": "الدار البيضاء", "en": "Casablanca", "fr": "Casablanca" },
+    "country": { "ar": "المغرب", "en": "Morocco", "fr": "Maroc" },
+    "latitude": 33.5731,
+    "longitude": -7.5898,
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "id": "rabat",
+    "name": { "ar": "الرباط", "en": "Rabat", "fr": "Rabat" },
+    "country": { "ar": "المغرب", "en": "Morocco", "fr": "Maroc" },
+    "latitude": 34.0209,
+    "longitude": -6.8416,
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "id": "marrakesh",
+    "name": { "ar": "مراكش", "en": "Marrakesh", "fr": "Marrakech" },
+    "country": { "ar": "المغرب", "en": "Morocco", "fr": "Maroc" },
+    "latitude": 31.6295,
+    "longitude": -7.9811,
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "id": "fes",
+    "name": { "ar": "فاس", "en": "Fes", "fr": "Fès" },
+    "country": { "ar": "المغرب", "en": "Morocco", "fr": "Maroc" },
+    "latitude": 34.0331,
+    "longitude": -5.0003,
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "id": "tangier",
+    "name": { "ar": "طنجة", "en": "Tangier", "fr": "Tanger" },
+    "country": { "ar": "المغرب", "en": "Morocco", "fr": "Maroc" },
+    "latitude": 35.7595,
+    "longitude": -5.834,
+    "timezone": "Africa/Casablanca"
+  },
+  {
+    "id": "tripoli",
+    "name": { "ar": "طرابلس", "en": "Tripoli", "fr": "Tripoli" },
+    "country": { "ar": "ليبيا", "en": "Libya", "fr": "Libye" },
+    "latitude": 32.8872,
+    "longitude": 13.1913,
+    "timezone": "Africa/Tripoli"
+  },
+  {
+    "id": "benghazi",
+    "name": { "ar": "بنغازي", "en": "Benghazi", "fr": "Benghazi" },
+    "country": { "ar": "ليبيا", "en": "Libya", "fr": "Libye" },
+    "latitude": 32.1167,
+    "longitude": 20.0667,
+    "timezone": "Africa/Tripoli"
+  },
+  {
+    "id": "nouakchott",
+    "name": { "ar": "نواكشوط", "en": "Nouakchott", "fr": "Nouakchott" },
+    "country": { "ar": "موريتانيا", "en": "Mauritania", "fr": "Mauritanie" },
+    "latitude": 18.0735,
+    "longitude": -15.9582,
+    "timezone": "Africa/Nouakchott"
+  },
+  {
+    "id": "cairo",
+    "name": { "ar": "القاهرة", "en": "Cairo", "fr": "Le Caire" },
+    "country": { "ar": "مصر", "en": "Egypt", "fr": "Égypte" },
+    "latitude": 30.0444,
+    "longitude": 31.2357,
+    "timezone": "Africa/Cairo"
+  },
+  {
+    "id": "alexandria",
+    "name": { "ar": "الإسكندرية", "en": "Alexandria", "fr": "Alexandrie" },
+    "country": { "ar": "مصر", "en": "Egypt", "fr": "Égypte" },
+    "latitude": 31.2001,
+    "longitude": 29.9187,
+    "timezone": "Africa/Cairo"
+  },
+  {
+    "id": "paris",
+    "name": { "ar": "باريس", "en": "Paris", "fr": "Paris" },
+    "country": { "ar": "فرنسا", "en": "France", "fr": "France" },
+    "latitude": 48.8566,
+    "longitude": 2.3522,
+    "timezone": "Europe/Paris"
+  },
+  {
+    "id": "marseille",
+    "name": { "ar": "مرسيليا", "en": "Marseille", "fr": "Marseille" },
+    "country": { "ar": "فرنسا", "en": "France", "fr": "France" },
+    "latitude": 43.2965,
+    "longitude": 5.3698,
+    "timezone": "Europe/Paris"
+  },
+  {
+    "id": "lyon",
+    "name": { "ar": "ليون", "en": "Lyon", "fr": "Lyon" },
+    "country": { "ar": "فرنسا", "en": "France", "fr": "France" },
+    "latitude": 45.764,
+    "longitude": 4.8357,
+    "timezone": "Europe/Paris"
+  },
+  {
+    "id": "brussels",
+    "name": { "ar": "بروكسل", "en": "Brussels", "fr": "Bruxelles" },
+    "country": { "ar": "بلجيكا", "en": "Belgium", "fr": "Belgique" },
+    "latitude": 50.8503,
+    "longitude": 4.3517,
+    "timezone": "Europe/Brussels"
+  },
+  {
+    "id": "london",
+    "name": { "ar": "لندن", "en": "London", "fr": "Londres" },
+    "country": {
+      "ar": "المملكة المتحدة",
+      "en": "United Kingdom",
+      "fr": "Royaume-Uni"
+    },
+    "latitude": 51.5074,
+    "longitude": -0.1278,
+    "timezone": "Europe/London"
+  },
+  {
+    "id": "berlin",
+    "name": { "ar": "برلين", "en": "Berlin", "fr": "Berlin" },
+    "country": { "ar": "ألمانيا", "en": "Germany", "fr": "Allemagne" },
+    "latitude": 52.52,
+    "longitude": 13.405,
+    "timezone": "Europe/Berlin"
+  },
+  {
+    "id": "madrid",
+    "name": { "ar": "مدريد", "en": "Madrid", "fr": "Madrid" },
+    "country": { "ar": "إسبانيا", "en": "Spain", "fr": "Espagne" },
+    "latitude": 40.4168,
+    "longitude": -3.7038,
+    "timezone": "Europe/Madrid"
+  },
+  {
+    "id": "rome",
+    "name": { "ar": "روما", "en": "Rome", "fr": "Rome" },
+    "country": { "ar": "إيطاليا", "en": "Italy", "fr": "Italie" },
+    "latitude": 41.9028,
+    "longitude": 12.4964,
+    "timezone": "Europe/Rome"
+  },
+  {
+    "id": "milan",
+    "name": { "ar": "ميلانو", "en": "Milan", "fr": "Milan" },
+    "country": { "ar": "إيطاليا", "en": "Italy", "fr": "Italie" },
+    "latitude": 45.4642,
+    "longitude": 9.19,
+    "timezone": "Europe/Rome"
+  },
+  {
+    "id": "amsterdam",
+    "name": { "ar": "أمستردام", "en": "Amsterdam", "fr": "Amsterdam" },
+    "country": { "ar": "هولندا", "en": "Netherlands", "fr": "Pays-Bas" },
+    "latitude": 52.3676,
+    "longitude": 4.9041,
+    "timezone": "Europe/Amsterdam"
+  },
+  {
+    "id": "geneva",
+    "name": { "ar": "جنيف", "en": "Geneva", "fr": "Genève" },
+    "country": { "ar": "سويسرا", "en": "Switzerland", "fr": "Suisse" },
+    "latitude": 46.2044,
+    "longitude": 6.1432,
+    "timezone": "Europe/Zurich"
+  },
+  {
+    "id": "istanbul",
+    "name": { "ar": "إسطنبول", "en": "Istanbul", "fr": "Istanbul" },
+    "country": { "ar": "تركيا", "en": "Turkey", "fr": "Turquie" },
+    "latitude": 41.0082,
+    "longitude": 28.9784,
+    "timezone": "Europe/Istanbul"
+  },
+  {
+    "id": "mecca",
+    "name": { "ar": "مكة المكرمة", "en": "Mecca", "fr": "La Mecque" },
+    "country": { "ar": "السعودية", "en": "Saudi Arabia", "fr": "Arabie saoudite" },
+    "latitude": 21.4225,
+    "longitude": 39.8262,
+    "timezone": "Asia/Riyadh"
+  },
+  {
+    "id": "medina",
+    "name": { "ar": "المدينة المنورة", "en": "Medina", "fr": "Médine" },
+    "country": { "ar": "السعودية", "en": "Saudi Arabia", "fr": "Arabie saoudite" },
+    "latitude": 24.4672,
+    "longitude": 39.6111,
+    "timezone": "Asia/Riyadh"
+  },
+  {
+    "id": "riyadh",
+    "name": { "ar": "الرياض", "en": "Riyadh", "fr": "Riyad" },
+    "country": { "ar": "السعودية", "en": "Saudi Arabia", "fr": "Arabie saoudite" },
+    "latitude": 24.7136,
+    "longitude": 46.6753,
+    "timezone": "Asia/Riyadh"
+  },
+  {
+    "id": "jeddah",
+    "name": { "ar": "جدة", "en": "Jeddah", "fr": "Djeddah" },
+    "country": { "ar": "السعودية", "en": "Saudi Arabia", "fr": "Arabie saoudite" },
+    "latitude": 21.4858,
+    "longitude": 39.1925,
+    "timezone": "Asia/Riyadh"
+  },
+  {
+    "id": "jerusalem",
+    "name": { "ar": "القدس", "en": "Jerusalem", "fr": "Jérusalem" },
+    "country": { "ar": "فلسطين", "en": "Palestine", "fr": "Palestine" },
+    "latitude": 31.7683,
+    "longitude": 35.2137,
+    "timezone": "Asia/Jerusalem"
+  },
+  {
+    "id": "amman",
+    "name": { "ar": "عمّان", "en": "Amman", "fr": "Amman" },
+    "country": { "ar": "الأردن", "en": "Jordan", "fr": "Jordanie" },
+    "latitude": 31.9454,
+    "longitude": 35.9284,
+    "timezone": "Asia/Amman"
+  },
+  {
+    "id": "dubai",
+    "name": { "ar": "دبي", "en": "Dubai", "fr": "Dubaï" },
+    "country": {
+      "ar": "الإمارات العربية المتحدة",
+      "en": "United Arab Emirates",
+      "fr": "Émirats arabes unis"
+    },
+    "latitude": 25.2048,
+    "longitude": 55.2708,
+    "timezone": "Asia/Dubai"
+  },
+  {
+    "id": "doha",
+    "name": { "ar": "الدوحة", "en": "Doha", "fr": "Doha" },
+    "country": { "ar": "قطر", "en": "Qatar", "fr": "Qatar" },
+    "latitude": 25.2854,
+    "longitude": 51.531,
+    "timezone": "Asia/Qatar"
+  },
+  {
+    "id": "kuwait-city",
+    "name": { "ar": "مدينة الكويت", "en": "Kuwait City", "fr": "Koweït" },
+    "country": { "ar": "الكويت", "en": "Kuwait", "fr": "Koweït" },
+    "latitude": 29.3759,
+    "longitude": 47.9774,
+    "timezone": "Asia/Kuwait"
+  },
+  {
+    "id": "beirut",
+    "name": { "ar": "بيروت", "en": "Beirut", "fr": "Beyrouth" },
+    "country": { "ar": "لبنان", "en": "Lebanon", "fr": "Liban" },
+    "latitude": 33.8938,
+    "longitude": 35.5018,
+    "timezone": "Asia/Beirut"
+  },
+  {
+    "id": "baghdad",
+    "name": { "ar": "بغداد", "en": "Baghdad", "fr": "Bagdad" },
+    "country": { "ar": "العراق", "en": "Iraq", "fr": "Irak" },
+    "latitude": 33.3152,
+    "longitude": 44.3661,
+    "timezone": "Asia/Baghdad"
+  },
+  {
+    "id": "muscat",
+    "name": { "ar": "مسقط", "en": "Muscat", "fr": "Mascate" },
+    "country": { "ar": "عُمان", "en": "Oman", "fr": "Oman" },
+    "latitude": 23.588,
+    "longitude": 58.3829,
+    "timezone": "Asia/Muscat"
+  },
+  {
+    "id": "montreal",
+    "name": { "ar": "مونتريال", "en": "Montreal", "fr": "Montréal" },
+    "country": { "ar": "كندا", "en": "Canada", "fr": "Canada" },
+    "latitude": 45.5019,
+    "longitude": -73.5674,
+    "timezone": "America/Toronto"
+  },
+  {
+    "id": "toronto",
+    "name": { "ar": "تورونتو", "en": "Toronto", "fr": "Toronto" },
+    "country": { "ar": "كندا", "en": "Canada", "fr": "Canada" },
+    "latitude": 43.6532,
+    "longitude": -79.3832,
+    "timezone": "America/Toronto"
+  },
+  {
+    "id": "new-york",
+    "name": { "ar": "نيويورك", "en": "New York", "fr": "New York" },
+    "country": {
+      "ar": "الولايات المتحدة",
+      "en": "United States",
+      "fr": "États-Unis"
+    },
+    "latitude": 40.7128,
+    "longitude": -74.006,
+    "timezone": "America/New_York"
+  },
+  {
+    "id": "sydney",
+    "name": { "ar": "سيدني", "en": "Sydney", "fr": "Sydney" },
+    "country": { "ar": "أستراليا", "en": "Australia", "fr": "Australie" },
+    "latitude": -33.8688,
+    "longitude": 151.2093,
+    "timezone": "Australia/Sydney"
+  },
+  {
+    "id": "jakarta",
+    "name": { "ar": "جاكرتا", "en": "Jakarta", "fr": "Jakarta" },
+    "country": { "ar": "إندونيسيا", "en": "Indonesia", "fr": "Indonésie" },
+    "latitude": -6.2088,
+    "longitude": 106.8456,
+    "timezone": "Asia/Jakarta"
+  },
+  {
+    "id": "kuala-lumpur",
+    "name": { "ar": "كوالالمبور", "en": "Kuala Lumpur", "fr": "Kuala Lumpur" },
+    "country": { "ar": "ماليزيا", "en": "Malaysia", "fr": "Malaisie" },
+    "latitude": 3.139,
+    "longitude": 101.6869,
+    "timezone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "karachi",
+    "name": { "ar": "كراتشي", "en": "Karachi", "fr": "Karachi" },
+    "country": { "ar": "باكستان", "en": "Pakistan", "fr": "Pakistan" },
+    "latitude": 24.8607,
+    "longitude": 67.0011,
+    "timezone": "Asia/Karachi"
+  },
+  {
+    "id": "lahore",
+    "name": { "ar": "لاهور", "en": "Lahore", "fr": "Lahore" },
+    "country": { "ar": "باكستان", "en": "Pakistan", "fr": "Pakistan" },
+    "latitude": 31.5204,
+    "longitude": 74.3587,
+    "timezone": "Asia/Karachi"
+  },
+  {
+    "id": "delhi",
+    "name": { "ar": "دلهي", "en": "Delhi", "fr": "Delhi" },
+    "country": { "ar": "الهند", "en": "India", "fr": "Inde" },
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "timezone": "Asia/Kolkata"
+  },
+  {
+    "id": "dhaka",
+    "name": { "ar": "دكا", "en": "Dhaka", "fr": "Dhaka" },
+    "country": { "ar": "بنغلاديش", "en": "Bangladesh", "fr": "Bangladesh" },
+    "latitude": 23.8103,
+    "longitude": 90.4125,
+    "timezone": "Asia/Dhaka"
+  },
+  {
+    "id": "lagos",
+    "name": { "ar": "لاغوس", "en": "Lagos", "fr": "Lagos" },
+    "country": { "ar": "نيجيريا", "en": "Nigeria", "fr": "Nigeria" },
+    "latitude": 6.5244,
+    "longitude": 3.3792,
+    "timezone": "Africa/Lagos"
+  },
+  {
+    "id": "dakar",
+    "name": { "ar": "داكار", "en": "Dakar", "fr": "Dakar" },
+    "country": { "ar": "السنغال", "en": "Senegal", "fr": "Sénégal" },
+    "latitude": 14.7167,
+    "longitude": -17.4677,
+    "timezone": "Africa/Dakar"
+  },
+  {
+    "id": "nairobi",
+    "name": { "ar": "نيروبي", "en": "Nairobi", "fr": "Nairobi" },
+    "country": { "ar": "كينيا", "en": "Kenya", "fr": "Kenya" },
+    "latitude": -1.2921,
+    "longitude": 36.8219,
+    "timezone": "Africa/Nairobi"
+  },
+  {
+    "id": "johannesburg",
+    "name": { "ar": "جوهانسبرغ", "en": "Johannesburg", "fr": "Johannesburg" },
+    "country": { "ar": "جنوب أفريقيا", "en": "South Africa", "fr": "Afrique du Sud" },
+    "latitude": -26.2041,
+    "longitude": 28.0473,
+    "timezone": "Africa/Johannesburg"
+  },
+  {
+    "id": "cape-town",
+    "name": { "ar": "كيب تاون", "en": "Cape Town", "fr": "Le Cap" },
+    "country": { "ar": "جنوب أفريقيا", "en": "South Africa", "fr": "Afrique du Sud" },
+    "latitude": -33.9249,
+    "longitude": 18.4241,
+    "timezone": "Africa/Johannesburg"
+  }
+]

@@ -1,7 +1,25 @@
 import "@/styles/options.css";
-import type { DeepPartial, Settings } from "@/types/settings";
+import type { DeepPartial, PrayerName, Settings } from "@/types/settings";
+import { PRAYER_METHOD_IDS, PRAYER_NAMES } from "@/types/prayer";
+import { cityLabel, getCity, searchCities } from "@/core/cities";
+import { formatDurationShort, isValidTimeZone } from "@/core/dates";
 import { formatNumber, el, qs } from "@/core/dom";
-import { initI18n, intlLocale, t } from "@/core/i18n";
+import { getLocale, initI18n, intlLocale, t } from "@/core/i18n";
+import {
+  hasAudioPermission,
+  requestAudioPermission,
+  requestNotificationsPermission,
+} from "@/core/notifications";
+import {
+  computePrayerSchedule,
+  formatPrayerTime,
+  getNextPrayer,
+  isPrayerCoordinates,
+  PRAYER_LABEL_KEYS,
+  PRAYER_METHOD_LABEL_KEYS,
+  scheduleEntries,
+  toPrayerComputeInput,
+} from "@/core/prayer";
 import {
   getState,
   saveSettings,
@@ -334,9 +352,433 @@ function tasbihSection(settings: Settings): HTMLElement {
   ]);
 }
 
-function prayerSection(): HTMLElement {
-  return section(t("settings.prayer"), null, [
-    noteCard(t("settings.prayerComing"), "bell"),
+function numberInput(
+  value: number,
+  label: string,
+  min: number,
+  max: number,
+  onChange: (value: number) => void,
+): HTMLInputElement {
+  const input = el("input", {
+    className: "input input--number",
+    attrs: {
+      type: "number",
+      min: String(min),
+      max: String(max),
+      step: "1",
+      value: String(value),
+      "aria-label": label,
+    },
+  });
+  input.value = String(value);
+  input.addEventListener("change", () => {
+    const parsed = Number(input.value);
+    const next = Number.isFinite(parsed)
+      ? Math.min(max, Math.max(min, Math.round(parsed)))
+      : value;
+    input.value = String(next);
+    onChange(next);
+  });
+  return input;
+}
+
+function cityPicker(settings: Settings): HTMLElement {
+  const locale = getLocale();
+  const current = getCity(settings.prayer.cityId);
+  const results = el("div", { className: "city-results" });
+  const selected = el("p", { className: "city-selected" }, [
+    icon("home", 16),
+    el("span", {
+      text: current ? cityLabel(current, locale) : t("prayer.noCity"),
+    }),
+  ]);
+  const input = el("input", {
+    className: "input",
+    attrs: {
+      type: "search",
+      placeholder: t("prayer.searchCity"),
+      "aria-label": t("prayer.searchCity"),
+    },
+  });
+
+  const renderResults = (query: string): void => {
+    const matches = searchCities(query, 6);
+    results.replaceChildren(
+      ...matches.map((city) =>
+        el(
+          "button",
+          {
+            className: "city-result",
+            attrs: { type: "button" },
+            on: {
+              click: () => {
+                void persist({
+                  prayer: {
+                    cityId: city.id,
+                    coords: {
+                      latitude: city.latitude,
+                      longitude: city.longitude,
+                    },
+                    timezone: city.timezone,
+                  },
+                });
+              },
+            },
+          },
+          [
+            el("span", { className: "city-result__name", text: city.name[locale] }),
+            el("span", {
+              className: "city-result__country",
+              text: city.country[locale],
+            }),
+          ],
+        ),
+      ),
+    );
+    results.classList.toggle("is-hidden", matches.length === 0);
+  };
+
+  input.addEventListener("input", () => renderResults(input.value));
+  input.addEventListener("focus", () => renderResults(input.value));
+  renderResults("");
+
+  return el("div", { className: "city-picker" }, [
+    el("div", { className: "city-picker__head" }, [selected]),
+    input,
+    results,
+  ]);
+}
+
+function manualLocation(settings: Settings): HTMLElement {
+  const lat = el("input", {
+    className: "input",
+    attrs: {
+      type: "number",
+      step: "0.0001",
+      min: "-90",
+      max: "90",
+      placeholder: t("prayer.latitude"),
+      "aria-label": t("prayer.latitude"),
+    },
+  });
+  lat.value = settings.prayer.coords
+    ? String(settings.prayer.coords.latitude)
+    : "";
+  const lon = el("input", {
+    className: "input",
+    attrs: {
+      type: "number",
+      step: "0.0001",
+      min: "-180",
+      max: "180",
+      placeholder: t("prayer.longitude"),
+      "aria-label": t("prayer.longitude"),
+    },
+  });
+  lon.value = settings.prayer.coords
+    ? String(settings.prayer.coords.longitude)
+    : "";
+  const timezone = el("input", {
+    className: "input",
+    attrs: {
+      type: "text",
+      placeholder: "Africa/Tunis",
+      "aria-label": t("prayer.timezone"),
+    },
+  });
+  timezone.value = settings.prayer.timezone ?? "";
+  const error = el("p", { className: "field-error", attrs: { role: "alert" } });
+
+  const apply = el(
+    "button",
+    {
+      className: "btn",
+      attrs: { type: "button" },
+      on: {
+        click: () => {
+          const latitude = Number(lat.value);
+          const longitude = Number(lon.value);
+          const zone = timezone.value.trim();
+          if (!isPrayerCoordinates({ latitude, longitude })) {
+            error.textContent = t("prayer.invalidCoords");
+            return;
+          }
+          if (!isValidTimeZone(zone)) {
+            error.textContent = t("prayer.invalidTimezone");
+            return;
+          }
+          error.textContent = "";
+          void persist({
+            prayer: {
+              cityId: null,
+              coords: { latitude, longitude },
+              timezone: zone,
+            },
+          });
+        },
+      },
+    },
+    [t("prayer.apply")],
+  );
+
+  return el("div", { className: "manual-location" }, [
+    el("p", { className: "h2", text: t("prayer.manual") }),
+    el("div", { className: "option-grid" }, [
+      el("label", { className: "field" }, [
+        el("span", { className: "label", text: t("prayer.latitude") }),
+        lat,
+      ]),
+      el("label", { className: "field" }, [
+        el("span", { className: "label", text: t("prayer.longitude") }),
+        lon,
+      ]),
+    ]),
+    el("label", { className: "field" }, [
+      el("span", { className: "label", text: t("prayer.timezone") }),
+      timezone,
+    ]),
+    error,
+    apply,
+  ]);
+}
+
+function adjustmentsGrid(settings: Settings): HTMLElement {
+  return el(
+    "div",
+    { className: "adjust-grid" },
+    PRAYER_NAMES.map((name: PrayerName) =>
+      el("label", { className: "field" }, [
+        el("span", { className: "label", text: t(PRAYER_LABEL_KEYS[name]) }),
+        numberInput(
+          settings.prayer.adjustments[name],
+          t(PRAYER_LABEL_KEYS[name]),
+          -30,
+          30,
+          (value) =>
+            void persist({
+              prayer: {
+                adjustments: { ...settings.prayer.adjustments, [name]: value },
+              },
+            }),
+        ),
+      ]),
+    ),
+  );
+}
+
+function prayerPreview(settings: Settings): HTMLElement {
+  const input = toPrayerComputeInput(settings.prayer);
+  if (!input) return noteCard(t("prayer.notSet"), "bell");
+
+  const now = new Date();
+  const schedule = computePrayerSchedule(input, now);
+  const next = getNextPrayer(input, now);
+  const rows = scheduleEntries(schedule).map(({ name, at }) =>
+    el("div", {
+      className: `prayer-time ${next?.name === name ? "is-next" : ""}`.trim(),
+    }, [
+      el("span", { className: "prayer-time__name", text: t(PRAYER_LABEL_KEYS[name]) }),
+      el("span", {
+        className: "prayer-time__value",
+        text: formatPrayerTime(at, intlLocale(), input.timezone),
+      }),
+    ]),
+  );
+
+  return el("div", { className: "prayer-preview" }, [
+    next
+      ? el("div", { className: "next-prayer" }, [
+          el("p", { className: "next-prayer__label", text: t("prayer.next") }),
+          el("p", {
+            className: "next-prayer__name",
+            text: t(PRAYER_LABEL_KEYS[next.name]),
+          }),
+          el("p", {
+            className: "next-prayer__meta",
+            text: `${formatPrayerTime(next.at, intlLocale(), input.timezone)} · ${t(
+              "prayer.in",
+              {
+                duration: formatDurationShort(
+                  next.at.getTime() - now.getTime(),
+                  intlLocale(),
+                ),
+              },
+            )}`,
+          }),
+        ])
+      : null,
+    el("p", { className: "h2", text: t("prayer.preview") }),
+    el("div", { className: "prayer-times" }, rows),
+  ]);
+}
+
+async function togglePrayerNotifications(checked: boolean): Promise<void> {
+  if (checked) {
+    const granted = await requestNotificationsPermission();
+    if (!granted) {
+      setStatus(t("prayer.permissionDenied"), false);
+      return;
+    }
+  }
+  await persist({ prayer: { notifications: { enabled: checked } } });
+}
+
+async function toggleAdhan(checked: boolean): Promise<void> {
+  let granted = true;
+  if (checked && !(await hasAudioPermission())) {
+    granted = await requestAudioPermission();
+  }
+  await persist({ prayer: { notifications: { adhan: checked } } });
+  if (checked && !granted) {
+    setStatus(t("prayer.audioDenied"), false);
+  }
+}
+
+function prayerSection(settings: Settings): HTMLElement {
+  const methodOptions = PRAYER_METHOD_IDS.map((id) => ({
+    value: id,
+    label: t(PRAYER_METHOD_LABEL_KEYS[id]),
+  }));
+  const madhabOptions = [
+    { value: "shafi", label: t("prayer.shafi") },
+    { value: "hanafi", label: t("prayer.hanafi") },
+  ];
+  const highLatitudeOptions = [
+    { value: "recommended", label: t("prayer.highRecommended") },
+    { value: "middle", label: t("prayer.highMiddle") },
+    { value: "seventh", label: t("prayer.highSeventh") },
+    { value: "angle", label: t("prayer.highAngle") },
+  ];
+  const beforeOptions = [0, 5, 10, 15, 20, 30].map((value) => ({
+    value: String(value),
+    label:
+      value === 0
+        ? t("prayer.off")
+        : t("prayer.beforeMinutes", { minutes: value }),
+  }));
+  const volume = el("input", {
+    className: "input input--range",
+    attrs: {
+      type: "range",
+      min: "0",
+      max: "100",
+      step: "5",
+      "aria-label": t("prayer.volume"),
+    },
+  });
+  volume.value = String(settings.prayer.notifications.volume);
+  volume.addEventListener("change", () =>
+    void persist({
+      prayer: { notifications: { volume: Number(volume.value) } },
+    }),
+  );
+
+  return section(t("prayer.title"), t("settings.prayerNote"), [
+    optionSwitch(
+      t("prayer.enable"),
+      null,
+      settings.prayer.enabled,
+      (checked) => void persist({ prayer: { enabled: checked } }),
+    ),
+    cityPicker(settings),
+    manualLocation(settings),
+    el("div", { className: "option-grid" }, [
+      optionRow(
+        t("prayer.method"),
+        null,
+        selectControl(
+          settings.prayer.method,
+          methodOptions,
+          t("prayer.method"),
+          (value) => void persist({ prayer: { method: value } }),
+        ),
+      ),
+      optionRow(
+        t("prayer.madhab"),
+        null,
+        selectControl(
+          settings.prayer.madhab,
+          madhabOptions,
+          t("prayer.madhab"),
+          (value) =>
+            void persist({
+              prayer: { madhab: value as Settings["prayer"]["madhab"] },
+            }),
+        ),
+      ),
+      optionRow(
+        t("prayer.highLatitude"),
+        null,
+        selectControl(
+          settings.prayer.highLatitudeRule,
+          highLatitudeOptions,
+          t("prayer.highLatitude"),
+          (value) =>
+            void persist({
+              prayer: {
+                highLatitudeRule:
+                  value as Settings["prayer"]["highLatitudeRule"],
+              },
+            }),
+        ),
+      ),
+    ]),
+    el("div", {}, [
+      el("p", { className: "h2", text: t("prayer.adjustments") }),
+      el("p", { className: "hint", text: t("prayer.adjustmentsHint") }),
+    ]),
+    adjustmentsGrid(settings),
+    el("hr", { className: "divider" }),
+    optionSwitch(
+      t("prayer.notifications"),
+      t("prayer.notificationsHint"),
+      settings.prayer.notifications.enabled,
+      (checked) => void togglePrayerNotifications(checked),
+    ),
+    optionRow(
+      t("prayer.before"),
+      null,
+      selectControl(
+        String(settings.prayer.notifications.beforeMinutes),
+        beforeOptions,
+        t("prayer.before"),
+        (value) =>
+          void persist({
+            prayer: { notifications: { beforeMinutes: Number(value) } },
+          }),
+      ),
+    ),
+    optionSwitch(
+      t("prayer.adhan"),
+      t("prayer.adhanHint"),
+      settings.prayer.notifications.adhan,
+      (checked) => void toggleAdhan(checked),
+    ),
+    optionRow(t("prayer.volume"), null, volume),
+    optionSwitch(
+      t("prayer.silentPre"),
+      null,
+      settings.prayer.notifications.silentPre,
+      (checked) =>
+        void persist({
+          prayer: { notifications: { silentPre: checked } },
+        }),
+    ),
+    el("hr", { className: "divider" }),
+    optionSwitch(
+      t("prayer.badge"),
+      null,
+      settings.prayer.badge,
+      (checked) => void persist({ prayer: { badge: checked } }),
+    ),
+    optionSwitch(
+      t("prayer.showOnNewTab"),
+      null,
+      settings.prayer.showOnNewTab,
+      (checked) => void persist({ prayer: { showOnNewTab: checked } }),
+    ),
+    el("hr", { className: "divider" }),
+    prayerPreview(settings),
   ]);
 }
 
@@ -402,7 +844,7 @@ function render(): void {
       newtabSection(settings),
       reminderSection(settings),
       tasbihSection(settings),
-      prayerSection(),
+      prayerSection(settings),
       aboutSection(),
       saveBar(),
     ]),

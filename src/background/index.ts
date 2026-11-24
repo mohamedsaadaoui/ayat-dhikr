@@ -1,24 +1,22 @@
-import { dailyTotal } from "@/core/tasbih";
-import { ensureMigrated, getProgress, PROGRESS_KEY } from "@/core/storage";
+import { refreshBadge } from "@/core/badge";
+import { handleNotificationClick } from "@/core/notifications";
+import { handleAlarm, syncAlarms } from "@/core/reminders";
+import {
+  ensureMigrated,
+  getState,
+  PROGRESS_KEY,
+  SETTINGS_KEY,
+} from "@/core/storage";
 
-const BADGE_COLOR = "#0f766e";
-
-async function refreshBadge(): Promise<void> {
-  try {
-    const progress = await getProgress();
-    const total = dailyTotal(progress);
-    await chrome.action.setBadgeBackgroundColor({ color: BADGE_COLOR });
-    await chrome.action.setBadgeText({
-      text: total > 0 ? (total > 999 ? "999+" : String(total)) : "",
-    });
-  } catch (error) {
-    console.error("Failed to refresh badge", error);
-  }
+async function refreshSchedule(): Promise<void> {
+  const { settings } = await getState();
+  await syncAlarms(settings);
 }
 
 async function initialize(): Promise<void> {
   try {
     await ensureMigrated();
+    await refreshSchedule();
     await refreshBadge();
   } catch (error) {
     console.error("Failed to initialize background", error);
@@ -33,9 +31,36 @@ chrome.runtime.onStartup.addListener(() => {
   void initialize();
 });
 
+chrome.alarms.onAlarm.addListener((alarm) => {
+  void (async () => {
+    try {
+      const { settings } = await getState();
+      await handleAlarm(alarm.name, settings);
+      await refreshBadge();
+    } catch (error) {
+      console.error("Failed to handle alarm", error);
+    }
+  })();
+});
+
+chrome.notifications.onClicked.addListener((notificationId) => {
+  void handleNotificationClick(notificationId);
+});
+
 chrome.storage.onChanged.addListener((changes, areaName) => {
   if (areaName !== "local") return;
-  if (PROGRESS_KEY in changes) void refreshBadge();
+  if (SETTINGS_KEY in changes) {
+    void (async () => {
+      try {
+        await refreshSchedule();
+        await refreshBadge();
+      } catch (error) {
+        console.error("Failed to resync alarms", error);
+      }
+    })();
+  } else if (PROGRESS_KEY in changes) {
+    void refreshBadge();
+  }
 });
 
 chrome.runtime.onMessage.addListener((message: unknown, _sender, sendResponse) => {
